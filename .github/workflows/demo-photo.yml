@@ -1,0 +1,25 @@
+name: Demo Photo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate demo photo from Cloudflare
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python generate_demo.py
+      - name: Commit demo photo
+        run: |
+          git config user.name "mind-fuel-bot"
+          git config user.email "bot@mindfuel.local"
+          git add demo.jpg
+          git commit -m "Cloudflare demo photo" || echo "no change"
+          git push
