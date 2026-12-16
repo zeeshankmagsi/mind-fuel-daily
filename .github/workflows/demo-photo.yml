@@ -20,6 +20,6 @@ jobs:
         run: |
           git config user.name "mind-fuel-bot"
           git config user.email "bot@mindfuel.local"
-          git add demo.jpg
+          git add fact.jpg
           git commit -m "Cloudflare demo photo" || echo "no change"
           git push
